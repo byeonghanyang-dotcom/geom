@@ -1360,6 +1360,10 @@
   @keyframes gateRaysSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .gate-select-dust { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; display: block; pointer-events: none; }
 
+  @media (min-width: 640px) {
+    .gate-select-stage { max-width: none !important; width: 100% !important; }
+    .gate-panel-art { object-fit: fill !important; }
+  }
   .gate-select-stage {
     position: absolute; top: 0; bottom: 0; left: 0; right: 0; z-index: 2;
     width: 100%; max-width: 900px; margin: 0 auto;
@@ -2292,8 +2296,8 @@
       lw = Math.max(vw + 2, (vh + 2) * LION_RATIO);
       lh = lw / LION_RATIO;
     } else {
-      lw = Math.min(620, vh * LION_RATIO);
-      lh = lw / LION_RATIO;
+      lw = vw;
+      lh = vh;
     }
     try {
       gate.style.setProperty('--lw', lw.toFixed(2) + 'px');
