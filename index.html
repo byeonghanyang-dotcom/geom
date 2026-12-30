@@ -3358,7 +3358,11 @@
 </div>
 
 <!-- ── 새 칼싸움 대결(6명) ─────────────────────────────── -->
-<div class="newduel" id="newDuel" hidden>
+<div class="newduel randomduel-wrap" id="newDuel" hidden>
+  <div class="randomduel-bar">
+    <span class="randomduel-title">1대1 <span lang="en">SWORD DUEL · 1:1</span></span>
+    <button type="button" class="randomduel-close" id="newDuelClose" aria-label="1대1 나가기 (Exit 1:1 Duel)">나가기 <span lang="en">EXIT</span></button>
+  </div>
   <iframe id="newDuelFrame" class="newduel-frame" title="칼싸움 대결"></iframe>
 </div>
 
@@ -3885,10 +3889,13 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
 
   function closeNewDuel() {
     newDuelEl.hidden = true;
+    if (newDuelFrame) newDuelFrame.srcdoc = '';
     document.body.classList.remove('modal-open');
     state.busy = false;
     renderPanel();
   }
+  var newDuelClose = $('newDuelClose');
+  if (newDuelClose) newDuelClose.addEventListener('click', closeNewDuel);
 
   function finishNewDuel(result) {
     var sword = pendingSword;
@@ -3937,6 +3944,7 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
     var d = ev.data;
     if (!d || d.source !== 'lionduel') return;
     if (d.type === 'continue') finishNewDuel(d.result);
+    else if (d.type === 'exit') closeNewDuel();
   });
   var welcomeEl = $('welcome');
   var welcomeName = $('welcomeName');
@@ -10758,7 +10766,7 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
 })();
 </script>
 
-<script src="duel/duel.js?v=2"></script>
+<script src="duel/duel.js?v=3"></script>
 <script src="rduel/rduel.js?v=2"></script>
 </body>
 </html>
