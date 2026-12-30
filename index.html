@@ -3370,7 +3370,7 @@
 <div class="newduel randomduel-wrap" id="randomDuel" hidden>
   <div class="randomduel-bar">
     <span class="randomduel-title">랜덤 싸움 <span lang="en">SWORD FIGHT · RANDOM</span></span>
-    <button type="button" class="randomduel-close" id="randomDuelClose" aria-label="랜덤 싸움 닫기 (Close Random Fight)">닫기 <span lang="en">Close</span></button>
+    <button type="button" class="randomduel-close" id="randomDuelClose" aria-label="랜덤 싸움 나가기 (Exit Random Fight)">나가기 <span lang="en">EXIT</span></button>
   </div>
   <iframe id="randomDuelFrame" class="newduel-frame" title="랜덤 싸움"></iframe>
 </div>
@@ -3942,6 +3942,7 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
 
   window.addEventListener('message', function (ev) {
     var d = ev.data;
+    if (d && d.source === 'randomduel' && d.type === 'exit') { closeRandomDuel(); return; }
     if (!d || d.source !== 'lionduel') return;
     if (d.type === 'continue') finishNewDuel(d.result);
     else if (d.type === 'exit') closeNewDuel();
@@ -10767,6 +10768,6 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
 </script>
 
 <script src="duel/duel.js?v=3"></script>
-<script src="rduel/rduel.js?v=2"></script>
+<script src="rduel/rduel.js?v=3"></script>
 </body>
 </html>
