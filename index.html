@@ -3526,7 +3526,7 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
     '지금은 이 폰에만 저장돼서 찾아 줄 수 없어요. 찾기 기능은 다음에 붙일게요.': 'It is saved only on this phone for now, so we cannot look it up for you. We will add the find feature later.',
     '입력하신 내용은 이 폰에만 저장됩니다.': 'What you enter is saved only on this phone.',
     'ID를 넣어 주세요.': 'Please enter an ID.',
-    'ID는 영문·숫자·밑줄(_) 4~12자로 넣어 주세요.': 'ID must be 4–12 letters, digits, or underscores (_).',
+    'ID는 영문·숫자 4~12자로 넣어 주세요.': 'ID must be 4–12 letters or digits.',
     '비밀번호를 넣어 주세요.': 'Please enter a password.',
     '비밀번호는 영문·숫자·특수문자를 하나 이상씩 넣고 4자 이상으로 넣어 주세요.': 'Use at least 4 characters with a letter, a number and a special character.',
     '영문·숫자·특수문자를 한 자 이상씩 넣고 4자 이상으로 만들어 주세요.': 'At least 4 characters, with a letter, a number and a special character.',
@@ -5096,8 +5096,8 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
     return String(v == null ? '' : v).trim();
   }
 
-  /* ID: 영문·숫자·밑줄(_) 4~12자 / 비밀번호: 4자 이상 */
-  var ID_RE = /^[A-Za-z0-9_]{4,12}$/;
+  /* ID: 영문·숫자 4~12자 / 비밀번호: 4자 이상 */
+  var ID_RE = /^[A-Za-z0-9]{4,12}$/;
 
   function validId(id) {
     return ID_RE.test(String(id == null ? '' : id));
@@ -5157,7 +5157,7 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
     var msg = '';
     if (id.length > 0 || showEmpty) {
       if (id.length === 0) msg = t('ID를 넣어 주세요.');
-      else if (!idOk) msg = t('ID는 영문·숫자·밑줄(_) 4~12자로 넣어 주세요.');
+      else if (!idOk) msg = t('ID는 영문·숫자 4~12자로 넣어 주세요.');
     }
     if (!msg && (pw.length > 0 || showEmpty)) {
       if (pw.length === 0) msg = t('비밀번호를 넣어 주세요.');
