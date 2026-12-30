@@ -5100,7 +5100,7 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
   var ID_RE = /^[A-Za-z0-9]{4,12}$/;
 
   function validId(id) {
-    return ID_RE.test(String(id == null ? '' : id));
+    return ID_RE.test(String(id == null ? '' : id).replace(/\s+/g, ''));
   }
 
   function validPw(pw) {
@@ -5150,7 +5150,7 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
   var signupBusy = false;
 
   function validateSignup(showEmpty) {
-    var id = suId.value;
+    var id = String(suId.value || '').replace(/\s+/g, '');
     var pw = suPw.value;
     var idOk = validId(id);
     var pwOk = validPw(pw);
@@ -5191,8 +5191,9 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
     try { signupCard.focus({ preventScroll: true }); } catch (e) {}
   }
 
-  suId.addEventListener('input', function () { validateSignup(false); });
-  suId.addEventListener('blur', function () { validateSignup(suId.value.length === 0 || !validId(suId.value)); });
+  suId.addEventListener('input', function () { var c = suId.value.replace(/\s+/g, ''); if (c !== suId.value) suId.value = c; validateSignup(false); });
+  suId.addEventListener('compositionend', function () { validateSignup(false); });
+  suId.addEventListener('blur', function () { var c = suId.value.replace(/\s+/g, ''); if (c !== suId.value) suId.value = c; validateSignup(c.length === 0 || !validId(c)); });
   suId.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); suPw.focus(); }
   });
@@ -5215,7 +5216,8 @@ var LANG_POPULAR = [["ko", "Korean", "한국어"], ["en", "English (US)", "미�
   signupForm.addEventListener('submit', function (e) {
     e.preventDefault();
     if (signupBusy || !validateSignup(true)) return;
-    var id = suId.value;
+    var id = String(suId.value || '').replace(/\s+/g, '');
+    suId.value = id;
     var pw = suPw.value;
     signupBusy = true;
     signupBtn.disabled = true;
